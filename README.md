@@ -9,11 +9,11 @@ origin이 `KangMoonJeong/doc-explorer`이면 아직 내 레포로 바꾸지 않�
 ## 받기
 ```
 프로젝트명 1/
-├─ 소스코드/      ← 코드 폴더
+├─ my-app/      ← 코드 폴더
 └─ doc-explorer/  ← 보관함
 
 프로젝트명 2/
-├─ 소스코드/      ← 코드 폴더
+├─ my-app/      ← 코드 폴더
 └─ doc-explorer/  ← 보관함
 ```
 
