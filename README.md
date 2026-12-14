@@ -41,9 +41,9 @@
 적용권리와 상태 칩에는 `검색 선택값 사전.md`에 없어도 문서에 적힌 값이 함께 나옵니다. 이 값은 편집 화면에는 나오지 않습니다.
 
 ## 클로드로 문서 쓰고 구현하기
-`doc-workflow` 클로드 플러그인입니다. 클로드 코드에서 한 번 설치합니다.
-1. `/plugin marketplace add KangMoonJeong/doc-explorer`
-2. `/plugin install doc-workflow@doc-explorer`
+`doc-workflow` 클로드 플러그인입니다. 회사 플러그인 목록에 있습니다. 한 번 설치합니다.
+1. 클로드 앱에서 설정 → 플러그인을 엽니다.
+2. 조직에서 목록의 `doc-workflow`를 설치합니다.
 
 | 명령 | 하는 일 |
 |---|---|
