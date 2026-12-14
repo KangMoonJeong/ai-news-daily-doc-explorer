@@ -181,8 +181,13 @@ class GraphView extends ItemView{
  const update=()=>{
  list.empty();
  const header=list.createDiv({cls:'ipms-list-header'});
- for(const [title,key] of [['상태','상태'],['문서명','문서명'],['적용권리','적용권리'],['단계','단계'],['분류','분류'],['문서종류','문서종류']]){
- const active=(this.s.sortKey||'문서명')===key;
+ const hasStatus=this.groups().some(g=>g.prop==='상태'),others=this.groups().filter(g=>g.prop!=='상태');
+ const columns=[...(hasStatus?[['상태','상태']]:[]),['문서명','문서명'],...others.map(g=>[g.label,g.prop])];
+ const grid=(hasStatus?'68px ':'')+'minmax(155px,2fr)'+' minmax(90px,1fr)'.repeat(others.length),minWidth=(hasStatus?78:0)+165+100*others.length+'px';
+ header.style.gridTemplateColumns=grid;header.style.minWidth=minWidth;
+ const sortKey=columns.some(([,key])=>key===this.s.sortKey)?this.s.sortKey:'문서명';
+ for(const [title,key] of columns){
+ const active=sortKey===key;
  const descending=this.s.sortDirection==='desc';
  const cell=header.createDiv({attr:{role:'columnheader','aria-sort':active?(descending?'descending':'ascending'):'none'}});
  const button=cell.createEl('button',{cls:'ipms-sort-button',text:title+(active?(descending?' ▼':' ▲'):' ↕'),attr:{'aria-label':title+' '+(active&&!descending?'내림차순':'오름차순')+' 정렬'}});
@@ -192,7 +197,7 @@ class GraphView extends ItemView{
  const data=this.data().filter(x=>matches(x.m,this.s,props)&&x.f.basename.toLowerCase().includes(this.query.toLowerCase()));
  count.textContent=data.length+'개 문서';
  if(!data.length){list.createDiv({text:'조건에 맞는 문서가 없습니다. 선택한 조건을 줄여보세요.',cls:'ipms-empty'});return;}
- for(const x of sortDocuments(data,this.s.sortKey,this.s.sortDirection)){
+ for(const x of sortDocuments(data,sortKey,this.s.sortDirection)){
  const open=async()=>{
  const workspace=this.app.workspace;
  const documents=workspace.getLeavesOfType('markdown');
@@ -214,14 +219,14 @@ class GraphView extends ItemView{
  this.documentLeaf=target;
  await target.openFile(x.f);
  };
- const row=list.createEl('button',{cls:'ipms-result'});
- const statusCell=row.createSpan({cls:'ipms-status-cell'});
+ const row=list.createEl('button',{cls:'ipms-result'});row.style.gridTemplateColumns=grid;row.style.minWidth=minWidth;
+ if(hasStatus){const statusCell=row.createSpan({cls:'ipms-status-cell'});
  for(const value of arr(x.m.상태).filter(value=>value.trim()).length?arr(x.m.상태).filter(value=>value.trim()):['미지정']){
  statusCell.createSpan({text:value,cls:'ipms-result-status',attr:{'aria-label':'상태: '+value,'data-status':value}});
- }
+ }}
  row.createSpan({text:x.f.basename,cls:'ipms-result-title'});
- row.createSpan({text:arr(x.m.적용권리).join(' · ')||'—',cls:'ipms-result-rights'});
- row.createSpan({text:arr(x.m.단계).join(' · ')||'—',cls:'ipms-result-stage'});row.createSpan({text:arr(x.m.분류).join(' · ')||'—',cls:'ipms-result-category'});row.createSpan({text:arr(x.m.문서종류).join(' · ')||'—',cls:'ipms-result-doctype'});row.onclick=open;
+ for(const g of others)row.createSpan({text:arr(x.m[g.prop]).filter(v=>v.trim()).join(' · ')||'—',cls:'ipms-result-value'});
+ row.onclick=open;
  }
  };
  search.oninput=()=>{this.query=search.value;clearSearch.hidden=!search.value;update();};
