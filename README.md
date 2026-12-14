@@ -9,15 +9,15 @@ origin이 `KangMoonJeong/doc-explorer`이면 아직 내 레포로 바꾸지 않�
 ## 받기
 ```
 프로젝트명 1/
-├─ my-app/      ← 코드 폴더
+├─ my-app/        ← 코드 폴더
 └─ doc-explorer/  ← 보관함
 
 프로젝트명 2/
-├─ my-app/      ← 코드 폴더
+├─ my-app/        ← 코드 폴더
 └─ doc-explorer/  ← 보관함
 ```
 
-- 처음: GitHub에 내 빈 레포를 하나 만듭니다. 클로드에게 "https://github.com/KangMoonJeong/doc-explorer 를 소스코드 옆에 클론하고, origin을 upstream으로 바꾼 뒤 <내 새 레포 주소>를 origin으로 연결해서 푸시해 줘"라고 말합니다.
+- 처음: GitHub에 내 빈 레포를 하나 만듭니다. 클로드에게 "https://github.com/KangMoonJeong/doc-explorer 를 my-app 옆에 클론하고, origin을 upstream으로 바꾼 뒤 <내 새 레포 주소>를 origin으로 연결해서 푸시해 줘"라고 말합니다.
 - 업데이트: 클로드에게 "doc-explorer upstream에서 풀 받아 줘"라고 말합니다.
 
 ## 처음 한 번 켜기
