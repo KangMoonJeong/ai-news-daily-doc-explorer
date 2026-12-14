@@ -1,4 +1,6 @@
 const {Plugin,ItemView,Modal,Notice,setIcon}=require('obsidian');
+const codeFolder=app=>{try{const c=JSON.parse(require('fs').readFileSync(require('path').join(require('os').homedir(),'.claude','doc-workflow.json'),'utf8'));if(c.code)return c.code;}catch(e){}return app.vault.adapter.getBasePath?.()||'';};
+const openClaude=(app,command)=>{const url='claude://code/new?q='+encodeURIComponent(command)+'&folder='+encodeURIComponent(codeFolder(app));try{require('electron').shell.openExternal(url);}catch(e){window.open(url);}};
 const TYPE='ipms-filter-graph';
 const DICT='검색 선택값 사전.md';
 const DATA_VALUES=['상태'];
@@ -181,7 +183,7 @@ class GraphView extends ItemView{
  const header=list.createDiv({cls:'ipms-list-header'});
  const hasStatus=this.groups().some(g=>g.prop==='상태'),others=this.groups().filter(g=>g.prop!=='상태');
  const columns=[...(hasStatus?[['상태','상태']]:[]),['문서명','문서명'],...others.map(g=>[g.label,g.prop])];
- const grid=(hasStatus?'68px ':'')+'minmax(155px,2fr)'+' minmax(90px,1fr)'.repeat(others.length),minWidth=(hasStatus?78:0)+165+100*others.length+'px';
+ const grid=(hasStatus?'68px ':'')+'minmax(155px,2fr)'+' minmax(90px,1fr)'.repeat(others.length)+' 128px',minWidth=(hasStatus?78:0)+165+100*others.length+138+'px';
  header.style.gridTemplateColumns=grid;header.style.minWidth=minWidth;
  const sortKey=columns.some(([,key])=>key===this.s.sortKey)?this.s.sortKey:'문서명';
  for(const [title,key] of columns){
@@ -191,6 +193,7 @@ class GraphView extends ItemView{
  const button=cell.createEl('button',{cls:'ipms-sort-button',text:title+(active?(descending?' ▼':' ▲'):' ↕'),attr:{'aria-label':title+' '+(active&&!descending?'내림차순':'오름차순')+' 정렬'}});
  button.onclick=()=>{this.s.sortDirection=active&&!descending?'desc':'asc';this.s.sortKey=key;this.save();update();};
  }
+ header.createDiv({text:'클로드',cls:'ipms-claude-header'});
  const props=this.groups().map(g=>g.prop);
  const data=this.data().filter(x=>matches(x.m,this.s,props)&&x.f.basename.toLowerCase().includes(this.query.toLowerCase()));
  count.textContent=data.length+'개 문서';
@@ -224,6 +227,13 @@ class GraphView extends ItemView{
  }}
  row.createSpan({text:x.f.basename,cls:'ipms-result-title'});
  for(const g of others)row.createSpan({text:arr(x.m[g.prop]).filter(v=>v.trim()).join(' · ')||'—',cls:'ipms-result-value'});
+ const actions=row.createSpan({cls:'ipms-claude-actions'});
+ for(const [label,command] of [['리뷰','/doc-review'],['코드 작성','/code-apply']]){
+ const action=actions.createSpan({text:label,cls:'ipms-claude-action',attr:{role:'button',tabindex:'0',title:command+' '+x.f.basename}});
+ const run=async()=>{openClaude(this.app,command+' '+x.f.basename);if(command==='/code-apply'&&arr(x.m.상태).includes('대기중'))await this.app.fileManager.processFrontMatter(x.f,fm=>{fm.상태=Array.isArray(fm.상태)?fm.상태.map(v=>v==='대기중'?'진행중':v):'진행중';});};
+ action.onclick=e=>{e.stopPropagation();run();};
+ action.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();run();}};
+ }
  row.onclick=open;
  }
  };
