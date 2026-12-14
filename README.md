@@ -12,8 +12,8 @@
 └─ doc-explorer/  ← 보관함
 ```
 
-- 처음: 클로드에게 "https://github.com/KangMoonJeong/doc-explorer 를 소스코드 옆에 클론해 줘"라고 말합니다.
-- 업데이트: 클로드에게 "doc-explorer 풀 받아 줘"라고 말합니다.
+- 처음: GitHub에 내 빈 레포를 하나 만듭니다. 클로드에게 "https://github.com/KangMoonJeong/doc-explorer 를 소스코드 옆에 클론하고, origin을 upstream으로 바꾼 뒤 <내 새 레포 주소>를 origin으로 연결해서 푸시해 줘"라고 말합니다.
+- 업데이트: 클로드에게 "doc-explorer upstream에서 풀 받아 줘"라고 말합니다.
 
 ## 처음 한 번 켜기
 1. 옵시디언의 폴더를 보관함으로 열기로 `doc-explorer` 폴더를 열고, 신뢰 여부를 물으면 신뢰를 고릅니다.
