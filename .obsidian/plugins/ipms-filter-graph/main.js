@@ -228,7 +228,7 @@ class GraphView extends ItemView{
  row.createSpan({text:x.f.basename,cls:'ipms-result-title'});
  for(const g of others)row.createSpan({text:arr(x.m[g.prop]).filter(v=>v.trim()).join(' · ')||'—',cls:'ipms-result-value'});
  const actions=row.createSpan({cls:'ipms-claude-actions'});
- for(const [label,command] of [['리뷰','/doc-review'],['코드 작성','/code-apply']]){
+ for(const [label,command] of [['코드 작성','/code-apply'],['리뷰','/doc-review']]){
  const action=actions.createSpan({text:label,cls:'ipms-claude-action',attr:{role:'button',tabindex:'0',title:command+' '+x.f.basename}});
  const run=async()=>{openClaude(this.app,command+' '+x.f.basename);if(command==='/code-apply'&&arr(x.m.상태).includes('대기중'))await this.app.fileManager.processFrontMatter(x.f,fm=>{fm.상태=Array.isArray(fm.상태)?fm.상태.map(v=>v==='대기중'?'진행중':v):'진행중';});};
  action.onclick=e=>{e.stopPropagation();run();};
