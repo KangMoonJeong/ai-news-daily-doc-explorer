@@ -6,6 +6,10 @@
 프로젝트명 1/
 ├─ 소스코드/      ← 코드 폴더
 └─ doc-explorer/  ← 보관함
+
+프로젝트명 2/
+├─ 소스코드/      ← 코드 폴더
+└─ doc-explorer/  ← 보관함
 ```
 
 - 처음: 클로드에게 "https://github.com/KangMoonJeong/doc-explorer 를 소스코드 옆에 클론해 줘"라고 말합니다.
