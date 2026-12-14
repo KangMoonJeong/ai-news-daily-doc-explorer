@@ -1,6 +1,11 @@
 ---
 상태: 문서
 ---
+## 받은 뒤 먼저 할 일
+origin이 `KangMoonJeong/doc-explorer`이면 아직 내 레포로 바꾸지 않은 것입니다. 이대로 문서를 쓰거나 푸시하지 않습니다.
+1. GitHub에 내 빈 레포를 만듭니다.
+2. 클로드에게 "doc-explorer의 origin을 upstream으로 바꾸고 <내 새 레포 주소>를 origin으로 연결해서 푸시해 줘"라고 말합니다.
+
 ## 받기
 ```
 프로젝트명 1/
