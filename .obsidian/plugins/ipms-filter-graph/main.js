@@ -1,8 +1,7 @@
 const {Plugin,ItemView,Modal,Notice,setIcon}=require('obsidian');
 const TYPE='ipms-filter-graph';
 const DICT='검색 선택값 사전.md';
-const PROPS={권리:'적용권리'};
-const DATA_VALUES=['적용권리','상태'];
+const DATA_VALUES=['상태'];
 const arr=v=>v==null?[]:Array.isArray(v)?v.map(String):[String(v)];
 const collator=new Intl.Collator('ko',{numeric:true,sensitivity:'base'});
 function sortDocuments(rows,key='문서명',direction='asc'){
@@ -23,7 +22,6 @@ function matches(meta,s,props){
  if(props.some(k=>arr(meta[k]).some(x=>arr(s.excluded?.[k]).includes(x))))return false;
  return props.every(k=>{
  const values=arr(meta[k]),selected=arr(s[k]);
- if(k==='적용권리'&&values.includes('전체'))return s.common;
  return !selected.length||values.some(x=>selected.includes(x));
  });
 }
@@ -31,7 +29,7 @@ function parseDict(text){
  const head=[],groups=[];let group=null;
  for(const line of text.split(/\r?\n/)){
  const title=/^##\s+(.+?)\s*$/.exec(line),item=/^\s*[-*+]\s+(.+?)\s*$/.exec(line);
- if(title){const label=title[1];group={key:label,label,prop:PROPS[label]||label,values:[]};groups.push(group);}
+ if(title){const label=title[1];group={key:label,label,prop:label,values:[]};groups.push(group);}
  else if(group){if(item&&!group.values.includes(item[1]))group.values.push(item[1]);}
  else head.push(line);
  }
@@ -52,7 +50,7 @@ function confirmBox(app,text,ok,warning=false){
  });
 }
 class GraphView extends ItemView{
- constructor(leaf,plugin){super(leaf);this.plugin=plugin;this.s={common:true,...plugin.saved};this.query='';this.editing=false;this.inline=null;}
+ constructor(leaf,plugin){super(leaf);this.plugin=plugin;this.s={...plugin.saved};delete this.s.common;this.query='';this.editing=false;this.inline=null;}
  getViewType(){return TYPE;}
  getDisplayText(){return '문서 탐색기';}
  getIcon(){return 'git-fork';}
@@ -124,9 +122,9 @@ class GraphView extends ItemView{
  const searchFocus=active&&this.main.contains(active)&&active.matches('.ipms-search-box input')?[active.selectionStart,active.selectionEnd]:null;
  const data=this.data(),dict=this.dictFile(),groups=this.groups();this.panel.empty();
  const controls=this.panel.createDiv({cls:'ipms-panel-controls'});
- const reset=controls.createEl('button',{text:'필터 초기화'});reset.onclick=()=>{this.s={common:true,sortKey:this.s.sortKey,sortDirection:this.s.sortDirection};this.query='';this.save();this.render();};
+ const reset=controls.createEl('button',{text:'필터 초기화'});reset.onclick=()=>{this.s={sortKey:this.s.sortKey,sortDirection:this.s.sortDirection};this.query='';this.save();this.render();};
  const edit=controls.createEl('button',{text:this.editing?'편집 끝':'편집',cls:this.editing?'ipms-edit-toggle is-editing':'ipms-edit-toggle'});edit.onclick=()=>{this.editing=!this.editing;this.inline=null;this.render();};
- const common=controls.createEl('label',{cls:'ipms-common'});const cb=common.createEl('input',{type:'checkbox'});cb.checked=this.s.common;common.createSpan({text:'공통 문서 포함'});cb.onchange=()=>{this.s.common=cb.checked;this.save();this.draw();};
+ 
  if(!dict)this.panel.createDiv({text:DICT+'이 없습니다.',cls:'ipms-empty'});
  const filterBody=this.panel.createDiv({cls:'ipms-filter-body'});
  for(const g of groups){
@@ -149,7 +147,7 @@ class GraphView extends ItemView{
  this.editable(chips,'add\0'+g.key,'',g.values,val=>this.addValue(g,val),parent=>{const add=parent.createEl('button',{text:'+ 추가',cls:'ipms-edit-add',attr:{type:'button'}});this.dropTarget(add,g,null);return add;});
  continue;
  }
- const fromData=DATA_VALUES.includes(key)?data.flatMap(x=>arr(x.m[key])).filter(x=>x!=='전체'):[];
+ const fromData=DATA_VALUES.includes(key)?data.flatMap(x=>arr(x.m[key])):[];
  const values=[...new Set([...g.values,...fromData,...arr(this.s[key]),...arr(this.s.excluded?.[key])])];
  for(const val of values){
  const excluded=arr(this.s.excluded?.[key]).includes(val),selected=arr(this.s[key]).includes(val);
