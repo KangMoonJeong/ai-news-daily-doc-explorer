@@ -1,5 +1,5 @@
 const {Plugin,ItemView,Modal,Notice,setIcon}=require('obsidian');
-const codeFolder=app=>{try{const c=JSON.parse(require('fs').readFileSync(require('path').join(require('os').homedir(),'.claude','doc-workflow.json'),'utf8'));if(c.code)return c.code;}catch(e){}return app.vault.adapter.getBasePath?.()||'';};
+const codeFolder=app=>{const path=require('path'),vault=app.vault.adapter.getBasePath?.()||'',same=(a,b)=>path.resolve(a).toLowerCase()===path.resolve(b).toLowerCase();try{const c=JSON.parse(require('fs').readFileSync(path.join(require('os').homedir(),'.claude','doc-workflow.json'),'utf8'));const pair=(Array.isArray(c)?c:[c]).find(p=>p&&p.vault&&p.code&&same(p.vault,vault));if(pair)return pair.code;}catch(e){}return vault;};
 const openClaude=(app,command)=>{const url='claude://code/new?q='+encodeURIComponent(command)+'&folder='+encodeURIComponent(codeFolder(app));try{require('electron').shell.openExternal(url);}catch(e){window.open(url);}};
 const TYPE='ipms-filter-graph';
 const DICT='검색 선택값 사전.md';

@@ -108,7 +108,9 @@
 .ipms-group-add{margin-top:12px}
 
 .ipms-result-value{font-size:12px;color:var(--text-muted);min-width:0;overflow-wrap:anywhere}
-.ipms-claude-header{font-size:12px;color:var(--text-muted);padding:4px 0}
+.ipms-claude-header{font-size:12px;color:var(--text-muted)}
 .ipms-claude-actions{display:flex;gap:4px;flex-wrap:wrap}
 .ipms-claude-action{font-size:11px;line-height:1.5;padding:2px 7px;border-radius:10px;border:1px solid var(--background-modifier-border);background:var(--background-primary);color:var(--text-muted);cursor:pointer;white-space:nowrap}
 .ipms-claude-action:hover{color:var(--text-normal);border-color:var(--interactive-accent)}
+.ipms-graph .ipms-list-header{padding-top:6px;padding-bottom:6px;align-items:center}
+.ipms-graph .ipms-list-header button.ipms-sort-button{height:auto!important;min-height:0;padding:0!important;line-height:1.4}
