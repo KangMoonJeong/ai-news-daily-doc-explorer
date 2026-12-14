@@ -122,7 +122,7 @@ class GraphView extends ItemView{
  const searchFocus=active&&this.main.contains(active)&&active.matches('.ipms-search-box input')?[active.selectionStart,active.selectionEnd]:null;
  const data=this.data(),dict=this.dictFile(),groups=this.groups();this.panel.empty();
  const controls=this.panel.createDiv({cls:'ipms-panel-controls'});
- const reset=controls.createEl('button',{text:'필터 초기화'});reset.onclick=()=>{this.s={sortKey:this.s.sortKey,sortDirection:this.s.sortDirection};this.query='';this.save();this.render();};
+ const reset=controls.createEl('button',{text:'선택 초기화'});reset.onclick=()=>{this.s={sortKey:this.s.sortKey,sortDirection:this.s.sortDirection};this.query='';this.save();this.render();};
  const edit=controls.createEl('button',{text:this.editing?'편집 끝':'편집',cls:this.editing?'ipms-edit-toggle is-editing':'ipms-edit-toggle'});edit.onclick=()=>{this.editing=!this.editing;this.inline=null;this.render();};
  
  if(!dict)this.panel.createDiv({text:DICT+'이 없습니다.',cls:'ipms-empty'});
